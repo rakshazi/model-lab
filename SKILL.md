@@ -3,7 +3,7 @@ name: model-lab
 description: "Write, improve, restructure or test an agent skill (a SKILL.md with its references and scripts), or any prompt, template or checker a model has to follow. Use when the user asks to make a skill for a task, to turn a finished session into a skill, to fix a skill that agents ignore, skip steps of or loop on, to split, dedupe, merge or port existing skills without losing what they hold, or to prove that a skill beats no skill. Use it too when a skill does not trigger, for anything a small local model (1.7B to 27B) will run, and when the user asks what a harness actually sends the model. Holds measured design rules, the Agent Skills format, and a test stand on omp, Pi and Claude Code."
 compatibility: "Meant for a strong model to run; it is too long for a small local one. The writing rules need nothing else. The test stand is Linux-only: bash, git, rsync, python3, script (util-linux), docker and just, with omp or Pi inside the IISD sandbox (github.com/rakshazi/IISD-sandbox) and a local OpenAI-compatible model server. The Claude Code stand needs the claude CLI and its auth."
 metadata:
-  version: "3.4.0"
+  version: "3.5.0"
   author: rakshazi
   source: https://github.com/rakshazi/model-lab
 license: "GPL-3.0-or-later (code), CC-BY-SA-4.0 (Markdown), CC0-1.0 (assets); see LICENSES/ and REUSE.toml."
@@ -33,6 +33,7 @@ The method, in order:
 The rules that fire on almost every skill:
 
 - **Concise and specific.** A small model's attention is the budget. Use RFC 2119 words (`MUST`, `SHOULD`, `MAY`; `NEVER` = `MUST NOT`), and hand it world knowledge as the exact command, never as `--help` output. Concise means no prose a check could replace; for a 4B it still often means an example, a template or a script, which costs a big model tokens and rarely accuracy.
+- **Move vocabulary into a small seed bank.** A 1.7B given one sampled angle repeats it; a lane, four seed beats, shape, tone and address banks, and six concrete words and verbs keep the lines varied while the rules stay short. Say the entries are seeds to bend or blend, and sample them.
 - **When a big or reasoning model runs the skill too, strip two crutches:** forced step-by-step reasoning in the body, and several long worked examples (keep a single short output example). Then run the `NOSKILL=1` baseline on that model as well.
 - **Shape first for a one-shot output, shape last for an agentic one.** State what the output IS and where it ENDS before any content rule. In an agentic skill the final reply shape sits next to the step that produces it, because a model shown the handoff first replies with the handoff.
 - **Stop with structure.** A grammar, a prefill, or a token bound in the sampler. "Then stop" in prose only reduces trailing text.

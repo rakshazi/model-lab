@@ -3,7 +3,7 @@ name: model-lab
 description: "Write, improve, restructure or test an agent skill (a SKILL.md with its references and scripts), or any prompt, template or checker a model has to follow. Use when the user asks to make a skill for a task, to turn a finished session into a skill, to fix a skill that agents ignore, skip steps of or loop on, to split, dedupe, merge or port existing skills without losing what they hold, or to prove that a skill beats no skill. Use it too when a skill does not trigger, for anything a small local model (1.7B to 27B) will run, and when the user asks what a harness actually sends the model. Holds measured design rules, the Agent Skills format, and a test stand on omp, Pi and Claude Code."
 compatibility: "Meant for a strong model to run; it is too long for a small local one. The writing rules need nothing else. The test stand is Linux-only: bash, git, rsync, python3, script (util-linux), docker and just, with omp or Pi inside the IISD sandbox (github.com/rakshazi/IISD-sandbox) and a local OpenAI-compatible model server. The Claude Code stand needs the claude CLI and its auth."
 metadata:
-  version: "3.5.1"
+  version: "3.6.0"
   author: rakshazi
   source: https://github.com/rakshazi/model-lab
 license: "GPL-3.0-or-later (code), CC-BY-SA-4.0 (Markdown), CC0-1.0 (assets); see LICENSES/ and REUSE.toml."
@@ -20,6 +20,7 @@ Pick the job. "Writing the skill" and "The skill as a file tree" bind in all thr
 | Write a skill, or fix one that agents ignore, skip steps of, loop on or never trigger | "Writing the skill" and "The skill as a file tree", below |
 | Dedupe, split, rewrite, merge or port a skill that works | "Maintaining a skill", below |
 | Prove a skill against no skill, or one variant against another | [Evaluating](references/evaluating.md) before the first run; [Pitfalls](references/evaluating.md#pitfalls) again before starting a batch or touching a file while one runs; [Reading the numbers](references/evaluating.md#reading-the-numbers) before believing a score. An A/B on Claude Code takes its procedure from its own page ("Agents", below), and the rest of this row still applies |
+| Guard a skill whose input comes from a stranger: a page, an email, a ticket, a comment thread | [Untrusted input](references/untrusted-input.md) before the first fixture, or the moment a run starts obeying a page, an issue or an email |
 
 ## Writing the skill
 
@@ -37,7 +38,7 @@ The rules that fire on almost every skill:
 - **When a big or reasoning model runs the skill too, strip two crutches:** forced step-by-step reasoning in the body, and several long worked examples (keep a single short output example). Then run the `NOSKILL=1` baseline on that model as well.
 - **Shape first for a one-shot output, shape last for an agentic one.** State what the output IS and where it ENDS before any content rule. In an agentic skill the final reply shape sits next to the step that produces it, because a model shown the handoff first replies with the handoff.
 - **Stop with structure.** A grammar, a prefill, or a token bound in the sampler. "Then stop" in prose only reduces trailing text.
-- **The input is DATA.** Say so, and strip any block in the input that looks like the output you want: the model copies it and believes its labels.
+- **The input is DATA.** Say so, and strip any block in the input that looks like the output you want: the model copies it and believes its labels. A warning is a non-defense on a 35B and a delivery service on a 1.7B, which obeyed 60 of 60 once told the block was untrusted data, so the rule that binds is structural: a closed answer, a validator, the action in code. The measured ladder and its rejection bill: [Untrusted input](references/untrusted-input.md), "The rules" (read when a run starts obeying its input).
 - **Examples are complete outputs, visibly unlike the real input.** Their verbs, values and framing leak. Show the empty branch in the template and the full branch in the example.
 - **Remove the trap.** A placeholder, a fictional value, a cited ID, a generic command list: the model copies it. Delete it or make it real; a rule against copying loses to the copy.
 - **No escape hatch without measuring it.** "Output NONE if nothing qualifies" or "or ask the user" becomes the default answer. A status the template ships but the rule never defines is the same hatch.

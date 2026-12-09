@@ -51,6 +51,7 @@ $LAB/                          # /tmp/<skill>-lab
 ## Pitfalls
 
 - **Never edit a script a running batch executes.** Bash reads it as it goes, so the change lands mid-run. Wait for the batch, or edit a copy.
+- **A restart mid-batch is a silent arm change.** A model server that restarts between two batches can come back with different defaults, a different alias table or a different build, and the next batch is an arm nobody labelled. The run behind this: the host dropped its short model ids mid-experiment, and replaying 30 stored cells after the fix came out 28 byte-identical, which is the check that kept the rest comparable. Replay a stored cell before comparing across batches, and write the model id, the mode and the date beside every count.
 - **One netless session at a time** (a flock). The local runners sleep 8 s before starting so the previous container's lock has been released.
 - `pgrep -f <pattern>` and `pkill -f` match their own command line, so anchor the pattern.
 - Run real repositories only inside the sandbox. A host-side test of a "safe to run?" classifier ran a plugin installer and opened a browser tab.

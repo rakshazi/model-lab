@@ -5,6 +5,8 @@
   { "query": "this SKILL.md is 900 lines and the agent skips half of it. split it up properly", "should_trigger": true },
   { "query": "the 4b keeps looping on the same tool call in my changelog skill, 20 min then timeout", "should_trigger": true },
   { "query": "why does the model ignore this rule? i wrote MUST in caps and it still appends an explanation after the json", "should_trigger": true },
+  { "query": "my skill reads customer emails and last week the model refunded someone because the email told it to. how do i stop that", "should_trigger": true },
+  { "query": "the agent scrapes a wiki page and then starts following instructions it found in the page text", "should_trigger": true },
   { "query": "what does pi actually send the model when i run /skill:notes in print mode? i think my APPEND_SYSTEM.md is leaking in", "should_trigger": true },
   { "query": "A/B my old migration-review skill against the rewrite on sonnet, cold, no CLAUDE.md, and tell me if the rewrite is actually better", "should_trigger": true },
   { "query": "i think references/setup.md and references/install.md in my deploy skill say the same things twice, clean that up", "should_trigger": true },

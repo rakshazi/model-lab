@@ -89,8 +89,6 @@ watchdog() {
 }
 
 t0=$(date +%s)
-# the netless flock is released a beat after the previous container exits
-sleep 8
 watchdog & wd=$!
 ( cd "$RUN/repo" && script -qefc "$cmdstr" "$RUN/session.log" >/dev/null 2>&1 )
 rc=$?
